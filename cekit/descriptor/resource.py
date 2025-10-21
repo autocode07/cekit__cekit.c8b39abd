@@ -156,8 +156,6 @@ class Resource(Descriptor):
 
     def __substitute_cache_url(self, url):
         cache = tools.cfg.get('common', {}).get('cache_url', None)
-        if not cache:
-            return url
 
         for algorithm in self.SUPPORTED_HASH_ALGORITHMS:
             if algorithm in self.checksums:
