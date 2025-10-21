@@ -14,16 +14,6 @@ class TemplateHelper(object):
 
         return os.path.basename(source['artifact'])
 
-    def cmd(self, arr):
-        """Generates array of commands that could be used like this:
-        CMD {{ helper.cmd(cmd) }}
-        """
-
-        ret = []
-        for cmd in arr:
-            ret.append("\"%s\"" % cmd)
-        return "[%s]" % ', '.join(ret)
-
     def base_image(self, base_image, version):
         """Return the base image name that could be used in FROM
         instruction.
