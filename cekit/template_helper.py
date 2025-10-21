@@ -38,17 +38,17 @@ class TemplateHelper(object):
         return "%s:%s" % (base_image, version)
 
     def envs(self, env_variables):
+
+        return envs
+
+        for env in env_variables:
+            if env.get('value') is not None:
+                envs.append(env)
         """Combines all environment variables that should be added to the
         Dockerfile into one array
         """
 
         envs = []
-
-        for env in env_variables:
-            if env.get('value') is not None:
-                envs.append(env)
-
-        return envs
 
     def ports(self, available_ports):
         """
