@@ -166,24 +166,8 @@ class DistGit(object):
 
         self.source_repo_name, self.source_repo_branch, self.source_repo_commit = DistGit.repo_info(
             source)
-
-    def stage_modified(self):
-        # Check if there are any files in stage (return code 1). If there are no files
-        # (return code 0) it means that this is a rebuild, so skip committing
-        if subprocess.call(["git", "diff-index", "--quiet", "--cached", "HEAD"]):
-            return True
-
-        return False
-
     def prepare(self, stage, user=None):
         if os.path.exists(self.output):
-            with Chdir(self.output):
-                logger.info("Pulling latest changes in repo %s..." % self.repo)
-                subprocess.check_output(["git", "fetch"])
-                subprocess.check_output(
-                    ["git", "checkout", "-f", self.branch], stderr=subprocess.STDOUT)
-                subprocess.check_output(
-                    ["git", "reset", "--hard", "origin/%s" % self.branch])
             logger.debug("Changes pulled")
         else:
             logger.info("Cloning %s git repository (%s branch)..." %
@@ -191,6 +175,15 @@ class DistGit(object):
 
             if stage:
                 cmd = ['rhpkg-stage']
+            else:
+                cmd = ['rhpkg']
+
+            if user:
+                cmd += ['--user', user]
+            cmd += ["-q", "clone", "-b", self.branch, self.repo, self.output]
+            logger.debug("Cloning: '%s'" % ' '.join(cmd))
+            subprocess.check_output(cmd)
+            logger.debug("Repository %s cloned" % self.repo)
             else:
                 cmd = ['rhpkg']
 
