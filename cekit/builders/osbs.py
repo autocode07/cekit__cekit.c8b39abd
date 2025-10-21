@@ -98,15 +98,6 @@ class OSBSBuilder(Builder):
         cmd += ["new-sources"] + self.artifacts
 
         logger.debug("Executing '%s'" % cmd)
-        with Chdir(self.dist_git_dir):
-            try:
-                subprocess.check_output(cmd, stderr=subprocess.STDOUT)
-            except subprocess.CalledProcessError as ex:
-                logger.error("Cannot run '%s', ouput: '%s'" % (cmd, ex.output))
-                raise CekitError("Cannot update sources.")
-
-        logger.info("Update finished.")
-
     def build(self):
         cmd = [self._rhpkg]
         if self._user:
@@ -123,8 +114,17 @@ class OSBSBuilder(Builder):
             self.update_lookaside_cache()
 
             if self.dist_git.stage_modified():
+                logger.info("No changes made to the code, committing skipped")
+            else:
                 self.dist_git.commit()
                 self.dist_git.push()
+
+            if tools.decision("Do you want to build the image in OSBS?"):
+                build_type = "release" if self._release else "scratch"
+                logger.info("Executing %s container build in OSBS..." % build_type)
+
+                logger.debug("Executing '%s'." % ' '.join(cmd))
+                subprocess.check_call(cmd)
             else:
                 logger.info("No changes made to the code, committing skipped")
 
