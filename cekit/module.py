@@ -72,10 +72,6 @@ def get_dependencies(descriptor, base_dir):
         logger.debug("No module repositories specified in descriptor")
         return
 
-    for repo in module_repositories:
-        repo.copy(base_dir)
-        discover_modules(os.path.join(base_dir, repo['name']))
-
 
 def discover_modules(repo_dir):
     """Looks through the directory trees for modules descriptor.
