@@ -15,17 +15,18 @@ class OSBSBuilder(Builder):
     """Class representing OSBS builder."""
 
     def __init__(self, build_engine, target, params={}):
+        """TODO: Implement this function"""
+        super(OSBSBuilder, self).__init__(build_engine, target, params)
+    
+        self._stage = params.get('stage', False)
         self._user = params.get('user')
         self._nowait = params.get('nowait', False)
         self._release = params.get('release', False)
-
-        self._stage = params.get('stage', False)
-        if params.get('stage'):
+    
+        if self._stage:
             self._rhpkg = 'rhpkg-stage'
         else:
             self._rhpkg = 'rhpkg'
-
-        super(OSBSBuilder, self).__init__(build_engine, target, params={})
 
     def check_prerequisities(self):
         try:
