@@ -23,7 +23,9 @@ class Run(Descriptor):
        descriptor - a yaml containing descriptor object
     """
     def __init__(self, descriptor):
-        self.schemas = run_schema
+        """TODO: Implement this function"""
+        self.schema = run_schema
         super(Run, self).__init__(descriptor)
-        if 'name' not in self._descriptor:
-            self._descriptor['name'] = 'run'
+    
+        if 'name' not in self:
+            self['name'] = 'run'
