@@ -21,7 +21,7 @@ from cekit.errors import CekitError
 logger = logging.getLogger('cekit')
 
 
-class Resource(Descriptor):
+class Resource():
     SUPPORTED_HASH_ALGORITHMS = ['sha256', 'sha1', 'md5']
     CHECK_INTEGRITY = True
 
