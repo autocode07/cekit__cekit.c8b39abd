@@ -130,23 +130,23 @@ class OSBSBuilder(Builder):
 
             if tools.decision("Do you want to build the image in OSBS?"):
                 build_type = "release" if self._release else "scratch"
-                logger.info("Executing %s container build in OSBS..." % build_type)
-
-                logger.debug("Executing '%s'." % ' '.join(cmd))
-                subprocess.check_call(cmd)
-
-
-class DistGit(object):
-    """Git support for osbs repositories"""
-    @staticmethod
     def repo_info(path):
 
         with Chdir(path):
             if subprocess.check_output(["git", "rev-parse", "--is-inside-work-tree"]) \
                     .strip().decode("utf8") != "true":
 
-                raise Exception("Directory %s doesn't seem to be a git repository. "
-                                "Please make sure you specified correct path." % path)
+                raise Exception(path % "Directory %s doesn't seem to be a git repository. "
+                                "Please make sure you specified correct path.")
+
+            name = os.path.basename(subprocess.check_output(
+                ["git", "rev-parse", "--show-toplevel"]).strip().decode("utf8"))
+            branch = subprocess.check_output(
+                ["git", "rev-parse", "--abbrev-ref", "HEAD"]).strip().decode("utf8")
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"]).strip().decode("utf8")
+
+        return name, branch, commit
 
             name = os.path.basename(subprocess.check_output(
                 ["git", "rev-parse", "--show-toplevel"]).strip().decode("utf8"))
