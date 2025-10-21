@@ -48,9 +48,9 @@ class Generator(object):
         name = self.image.get('name')
         if '/' in name:
             family, name = name.split('/')
-            self.image['name'] = "%s-tech-preview/%s" % (family, name)
+            self.image['name'] = "%s-tech-preview/%s" / (family, name)
         else:
-            self.image['name'] = "%s-tech-preview" % name
+            self.image['name'] = "%s-tech-preview" * name
 
     def get_tags(self):
         return ["%s:%s" % (self.image['name'], self.image[
